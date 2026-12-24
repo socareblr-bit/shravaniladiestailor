@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Brand Accent Tokens */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-teal: var(--teal);
+  --color-plum: var(--plum);
+
+  /* Surface & Text Semantic Tokens */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border-color);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  /* Status Tokens */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+}
+
+:root {
+  /* Royal Silk Light Mode — Warm Pearl, Rani Magenta, Saffron Gold, Peacock Teal */
+  --canvas: #FDF8F5;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFDFB;
+  --surface-muted: #F5ECE6;
+  --border-color: #E7D6CC;
+  --border-strong: #D4BCB0;
+  --ink: #22141B;
+  --ink-secondary: #533A46;
+  --ink-muted: #765B68;
+
+  --brand: #B81D5E;
+  --brand-hover: #97164C;
+  --brand-soft: #FCE8F0;
+  --gold: #B87E14;
+  --gold-soft: #FBF1DC;
+  --teal: #0F766E;
+  --plum: #4C1D4F;
+
+  --success: #0F766E;
+  --warning: #B45309;
+  --danger: #BE123C;
+}
+
+.dark {
+  /* Velvet Plum-Obsidian Dark Mode */
+  --canvas: #130D13;
+  --surface: #1D151D;
+  --surface-elevated: #261C26;
+  --surface-muted: #2B1F2B;
+  --border-color: #3D2B3D;
+  --border-strong: #533B53;
+  --ink: #FBF4F0;
+  --ink-secondary: #DEC9D4;
+  --ink-muted: #A98E9D;
+
+  --brand: #E54D8D;
+  --brand-hover: #F06BA2;
+  --brand-soft: #3D1A2B;
+  --gold: #E4B24F;
+  --gold-soft: #362913;
+  --teal: #2DD4BF;
+  --plum: #C084FC;
+
+  --success: #2DD4BF;
+  --warning: #FBBF24;
+  --danger: #FB7185;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vibrant silk aura background replacing legacy dark forest */
+.silk-backdrop {
+  background:
+    radial-gradient(900px 520px at 8% 0%, rgba(184, 29, 94, 0.14), transparent 62%),
+    radial-gradient(760px 460px at 92% 8%, rgba(217, 155, 38, 0.16), transparent 60%),
+    radial-gradient(700px 500px at 50% 100%, rgba(15, 118, 110, 0.10), transparent 64%),
+    var(--canvas);
+}
+
+.dark .silk-backdrop {
+  background:
+    radial-gradient(900px 520px at 8% 0%, rgba(229, 77, 141, 0.18), transparent 62%),
+    radial-gradient(760px 460px at 92% 8%, rgba(228, 178, 79, 0.14), transparent 60%),
+    radial-gradient(700px 500px at 50% 100%, rgba(45, 212, 191, 0.08), transparent 64%),
+    var(--canvas);
+}
+
+/* 3D card perspective helpers */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+/* Subtle 4-wheel sewing machine loader animation (preserved brand motif) */
+@keyframes wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sewing-wheel-spin {
+  animation: wheel-spin 1.8s linear infinite;
+}
+
+.sewing-wheel-spin-reverse {
+  animation: wheel-spin 2.2s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sewing-wheel-spin,
+  .sewing-wheel-spin-reverse {
+    animation: none;
+  }
+}
+
+/* Chat subtle wallpaper */
+.chat-wallpaper {
+  background-color: #F4EAE4;
+  background-image:
+    radial-gradient(rgba(184, 29, 94, 0.07) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(184, 126, 20, 0.07) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.dark .chat-wallpaper {
+  background-color: #161017;
+  background-image:
+    radial-gradient(rgba(229, 77, 141, 0.09) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(228, 178, 79, 0.08) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Official Google Sign-In button styling */
+.gsi-material-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: #FFFFFF;
+  color: #1F1F1F;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 2px 8px rgba(34, 20, 27, 0.08);
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #FBF8F6;
+  box-shadow: 0 4px 14px rgba(184, 29, 94, 0.14);
+}
+
+.gsi-material-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

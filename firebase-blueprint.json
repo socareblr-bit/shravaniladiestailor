@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted server/bootstrapped admin registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public non-PII profile information for boutique members and tailors.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "role": { "type": "string", "enum": ["customer", "tailor"] },
+        "bio": { "type": "string", "maxLength": 240 },
+        "discoverable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoURL", "role", "bio", "discoverable", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only PII, tailoring measurements, and dashboard preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 280 },
+        "measurements": { "type": "string", "maxLength": 500 },
+        "dashboardOrder": { "type": "array", "description": "Max 8 widget keys" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "address", "measurements", "dashboardOrder", "updatedAt"]
+    },
+    "Garment": {
+      "title": "Garment",
+      "description": "Boutique catalog garment entry with search facets.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "size": { "type": "string", "maxLength": 40 },
+        "color": { "type": "string", "maxLength": 40 },
+        "brand": { "type": "string", "maxLength": 60 },
+        "fabric": { "type": "string", "maxLength": 60 },
+        "priceINR": { "type": "number" },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "size", "color", "brand", "fabric", "priceINR", "mediaUrl", "mediaType", "description", "createdAt", "updatedAt"]
+    },
+    "UserMedia": {
+      "title": "UserMedia",
+      "description": "User-uploaded photo or video metadata referencing a server-hosted file URL.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "caption": { "type": "string", "maxLength": 400 },
+        "sizeBytes": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "category", "mediaType", "mediaUrl", "caption", "sizeBytes", "isPublic", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct 1-to-1 chat thread or official boutique broadcast channel.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["direct", "broadcast"] },
+        "title": { "type": "string", "maxLength": 100 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "participantA": { "type": "string", "maxLength": 128 },
+        "participantB": { "type": "string", "maxLength": 128 },
+        "lastMessage": { "type": "string", "maxLength": 240 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "ownerId", "participantA", "participantB", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "ConversationMember": {
+      "title": "ConversationMember",
+      "description": "Membership record gating access to a conversation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["owner", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "joinedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message supporting text, media URLs, voice notes, location cards, replies, and reactions.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["text", "image", "video", "audio", "location"] },
+        "text": { "type": "string", "maxLength": 1500 },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "locationLabel": { "type": "string", "maxLength": 160 },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToText": { "type": "string", "maxLength": 200 },
+        "reaction": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "type", "text", "mediaUrl", "lat", "lng", "locationLabel", "replyToId", "replyToText", "reaction", "status", "createdAt", "updatedAt"]
+    },
+    "LiveLocation": {
+      "title": "LiveLocation",
+      "description": "Opt-in live or current user coordinates displayed on the interactive map.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "isSharing": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "lat", "lng", "accuracy", "isSharing", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time per-user notification item.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 320 },
+        "type": { "type": "string", "enum": ["chat", "upload", "location", "order", "announcement"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "senderName", "title", "body", "type", "read", "createdAt", "updatedAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Customer inquiry and review replacing legacy EmailJS contact form.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "message": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "phone", "message", "rating", "createdAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "User-bookmarked garment item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "garmentId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 100 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "garmentId", "title", "imageUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminMarker" }, "description": "Admin role markers" },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Public user profiles (no PII)" },
+    "/users/{uid}/private/info": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Owner-only PII and measurements" },
+    "/garments/{garmentId}": { "schema": { "$ref": "#/entities/Garment" }, "description": "Garment catalog items" },
+    "/userMedia/{mediaId}": { "schema": { "$ref": "#/entities/UserMedia" }, "description": "User uploaded photos and videos" },
+    "/conversations/{convId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Chat conversations and broadcast channel" },
+    "/conversations/{convId}/members/{memberUid}": { "schema": { "$ref": "#/entities/ConversationMember" }, "description": "Conversation members" },
+    "/conversations/{convId}/messages/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Conversation messages" },
+    "/locations/{uid}": { "schema": { "$ref": "#/entities/LiveLocation" }, "description": "Opt-in live locations" },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "Real-time notifications" },
+    "/feedback/{feedbackId}": { "schema": { "$ref": "#/entities/Feedback" }, "description": "Contact and feedback submissions" },
+    "/savedItems/{itemId}": { "schema": { "$ref": "#/entities/SavedItem" }, "description": "Bookmarked garments" }
+  }
+}

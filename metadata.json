@@ -1,0 +1,6 @@
+{
+  "name": "Shravani Ladies Tailor",
+  "description": "Bespoke ladies tailoring studio in KS Town, Bengaluru featuring a 3D silk showcase, spell-correcting garment catalog, WhatsApp/Telegram-style live chat with Google Contacts, live Google Maps location sharing, high-resolution media uploads, and an editable layered SVG design atelier.",
+  "requestFramePermissions": ["geolocation", "microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
